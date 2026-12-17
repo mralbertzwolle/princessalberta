@@ -198,3 +198,6 @@ audio { width: min(100%, 370px); height: 46px; margin-top: .8rem; }
 .socials { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin: 0; padding: 0; list-style: none; }
 .socials a { font-weight: 700; font-size: .84rem; text-decoration: none; color: var(--gold); }
 .socials a:hover { color: var(--mint); }
+.form-note { margin: .2rem 0 0; font-size: .82rem; color: var(--soft); }
+.form-note a { color: var(--mint); font-weight: 700; text-decoration: none; }
+.socials a[href^="mailto"] { color: var(--soft); }

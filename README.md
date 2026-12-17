@@ -15,11 +15,16 @@ Geen build, geen framework: HTML, CSS en een beetje JS. Netlify publish-dir is d
 | `netlify.toml` | Publish-dir en headers |
 | `assets/` | Hoezen, portret, audio en video |
 
-## Spotify-links aanpassen
+## Spotify
 
-De twee `Luister op Spotify`-knoppen (`index.html`, zoek op `open.spotify.com/search`) staan nu op
-een Spotify-zoeklink. Vervang ze door de track-URL's van de artiest, bijvoorbeeld
-`https://open.spotify.com/track/<id>` of `https://open.spotify.com/artist/<id>`.
+| Waar | Link |
+|---|---|
+| Artiest (hero en footer) | https://open.spotify.com/artist/39BL9Dyf5t7r3WMNzhSToB |
+| Album *Liever een poes dan een kater* | https://open.spotify.com/album/2n3op654qBStRhDyao2nnY |
+| Album *Slop Grenade* | https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3 |
+
+Per single staat een album-embed (`iframe`, 352 px) in de kaart, met daaronder de eigen mp3/m4a
+als directe speler voor wie geen Spotify-login heeft.
 
 ## Contactformulier
 

@@ -8,7 +8,6 @@ Geen build, geen framework: HTML, CSS en een beetje JS. Netlify publish-dir is d
 | Bestand | Wat |
 |---|---|
 | `index.html` | Homepage: hero, twee singles met Spotify-knop en speler, video, contactformulier |
-| `stijlbibliotheek.html` | Beeldstijl, kleuren en voorbeelden |
 | `bedankt.html` | Bevestiging na het contactformulier |
 | `styles.css` | Alle styling |
 | `app.js` | Kleurcodes kopiëren en één speler tegelijk |

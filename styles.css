@@ -240,7 +240,7 @@ h2, h3, .woordmerk { font-family: var(--display); font-style: italic; font-weigh
 .rustig #zing span { opacity: .55; }
 .rustig #zing .raak { opacity: 1; }
 
-/* Losse pagina's: bedankt en stijlbibliotheek */
+/* Losse pagina: bedankt */
 .pagina { min-height: 100vh; background: var(--schuim); }
 .pagina .kop { position: static; background: var(--kroeg); }
 .pagina .kop nav { padding: 0; }
@@ -251,16 +251,3 @@ h2, h3, .woordmerk { font-family: var(--display); font-style: italic; font-weigh
 .bedankt p { max-width: 38ch; font-size: 1.25rem; }
 .pagina-feest { background: var(--fuchsia); color: var(--schuim); }
 .pagina-feest h1 { text-shadow: .03em .05em 0 var(--kroeg); }
-.bieb { display: grid; gap: 1.5rem; padding: clamp(3rem, 7vw, 5rem) 0; }
-.bieb > p { max-width: 52ch; font-size: 1.2rem; }
-.palet { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
-.palet button { display: grid; justify-items: start; gap: .1rem; padding: .6rem; border: 3px solid var(--kroeg); border-radius: 1rem; background: #fffaf0; text-align: left; cursor: pointer; }
-.palet button::before { content: ""; width: 100%; height: 4rem; border-radius: .5rem; background: var(--staal); }
-.palet span { font-weight: 800; }
-.kopieer-status { min-height: 1.6em; font-weight: 700; }
-.stijl { display: grid; gap: 1.25rem clamp(1.5rem, 5vw, 4rem); padding: 2.5rem 0; border-top: 3px solid var(--kroeg); }
-.stijl img { width: 100%; border-radius: 1rem; }
-.stijl div { display: grid; gap: .8rem; align-content: center; justify-items: start; }
-.stijl h2 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height: .95; }
-.stijl p { max-width: 54ch; }
-@media (min-width: 760px) { .stijl { grid-template-columns: 17rem 1fr; } }

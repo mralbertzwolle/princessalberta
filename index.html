@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#240f20">
-  <meta name="description" content="Princess Alberta maakt Nederlandstalige feestmuziek. Luister naar Liever een poes dan een kater en Slop Grenade (Remix) op Spotify.">
+  <meta name="theme-color" content="#2a0f12">
+  <meta name="description" content="Princess Alberta maakt Nederlandstalige feestmuziek. Draai Liever een poes dan een kater en Slop Grenade (Remix) en zing mee met de meelopende songtekst.">
   <link rel="canonical" href="https://princessalberta.nl/">
   <meta property="og:url" content="https://princessalberta.nl/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Princess Alberta">
-  <meta property="og:description" content="Brabantse feestmuziek met een gouden kroon. Twee singles, één koningin van de kroeg.">
-  <meta property="og:image" content="assets/liever-een-poes-hoes.webp">
-  <title>Princess Alberta — feestmuziek uit Brabant</title>
-  <link rel="icon" href="assets/liever-een-poes-hoes.webp">
+  <meta property="og:description" content="Brabantse feestmuziek om mee te brullen. Twee singles, de songtekst loopt mee.">
+  <meta property="og:image" content="https://princessalberta.nl/assets/og-princess-alberta.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Princess Alberta: feest tot de kat er klaar mee is</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -20,172 +25,343 @@
       "name": "Princess Alberta",
       "genre": "Nederlandstalige feestmuziek",
       "url": "https://princessalberta.nl/",
-      "image": "https://princessalberta.nl/assets/liever-een-poes-hoes.webp",
+      "image": "https://princessalberta.nl/assets/og-princess-alberta.jpg",
       "sameAs": [
         "https://open.spotify.com/artist/39BL9Dyf5t7r3WMNzhSToB",
+        "https://www.youtube.com/@princessalbertamuziek",
         "https://open.spotify.com/album/2n3op654qBStRhDyao2nnY",
         "https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3"
       ]
     }
   </script>
+  <link rel="modulepreload" href="vendor/three.min.js">
+  <link rel="preload" href="assets/feest/alberta-en-kat.webp" as="image">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="js/feest.js"></script>
 </head>
 <body>
-  <a class="skip" href="#inhoud">Naar inhoud</a>
-  <header class="site-header">
-    <a class="wordmark" href="index.html">Princess Alberta</a>
+  <svg hidden>
+    <symbol id="i-speel" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3.6v16.8a1 1 0 0 0 1.5.86l14-8.4a1 1 0 0 0 0-1.72l-14-8.4A1 1 0 0 0 7 3.6z"/></symbol>
+    <symbol id="i-pauze" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm5.05 15.87a.69.69 0 0 1-.95.23c-2.6-1.59-5.86-1.95-9.71-1.07a.69.69 0 1 1-.3-1.34c4.2-.96 7.81-.55 10.73 1.23.32.2.43.62.23.95zm1.35-3a.86.86 0 0 1-1.18.28c-2.97-1.83-7.5-2.36-11.02-1.29a.86.86 0 1 1-.5-1.64c4.02-1.22 9.01-.63 12.42 1.47.4.25.53.78.28 1.18zm.12-3.12C14.96 8.64 9.08 8.44 5.68 9.47a1.03 1.03 0 1 1-.6-1.97c3.9-1.18 10.4-.95 14.5 1.48a1.03 1.03 0 0 1-1.06 1.77z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.3V8.7l5.8 3.3-5.8 3.3z"/></symbol>
+  </svg>
+  <a class="spring" href="#poes">Naar de muziek</a>
+
+  <div class="doek" aria-hidden="true"><i></i><i></i></div>
+  <canvas id="toneel" aria-hidden="true"></canvas>
+
+  <header class="kop">
+    <a class="woordmerk" href="#top">Princess Alberta</a>
     <nav aria-label="Hoofdnavigatie">
-      <a href="#muziek">Muziek</a>
-      <a href="#video">Video</a>
-      <a href="#contact">Contact</a>
-      <a href="stijlbibliotheek.html">Stijlbibliotheek</a>
+      <a href="#poes">Poes</a>
+      <a href="#slop">Slop</a>
+      <a href="#kijk">Kijk</a>
+      <a href="#contact">Boek</a>
     </nav>
   </header>
-  <main id="inhoud">
-    <section class="hero" aria-labelledby="artiest">
-      <div class="hero-copy">
-        <p class="eyebrow">Brabantse feestmuziek</p>
-        <h1 id="artiest">Princess <em>Alberta</em></h1>
-        <p class="hero-line">Hoe harder de kroeg zingt, hoe chagrijniger de kat kijkt.</p>
-        <div class="hero-actions">
-          <a class="button button-pink" href="https://open.spotify.com/artist/39BL9Dyf5t7r3WMNzhSToB" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="#240f20" stroke-width="2" stroke-linecap="round"><path d="M6 9c5-2 9-1 12 1"/><path d="M7 13c4-1 7-1 10 1"/><path d="M8 17c3 0 5 0 7 1"/></g></svg>
-            Luister op Spotify
-          </a>
-          <a class="button button-ghost" href="#muziek">Bekijk de singles <span aria-hidden="true">↓</span></a>
+
+  <main>
+    <section class="act act-top" id="top" aria-labelledby="artiest">
+      <div class="scherm">
+        <h1 id="artiest">Princess Alberta</h1>
+        <img class="alleen-plat" src="assets/feest/alberta-en-kat.webp" alt="" width="1248" height="913">
+        <p class="zijzin"><span>Hoe harder de kroeg zingt,</span> <span>hoe chagrijniger de kat kijkt.</span></p>
+        <div class="start">
+          <button class="knop groot" type="button" data-speel="poes" data-ga="poes"><svg aria-hidden="true"><use href="#i-speel"/></svg>Zet het feest aan</button>
         </div>
       </div>
-      <div class="hero-art">
-        <img src="assets/alberta-karakter.webp" alt="Het vaste portret van Princess Alberta met blonde krullen, een tiara en fuchsia-turkooizen veren" width="498" height="886" fetchpriority="high">
-      </div>
     </section>
 
-    <section class="releases wrap" id="muziek" aria-labelledby="muziektitel">
-      <div class="section-head">
-        <p class="eyebrow">Nu op Spotify</p>
-        <h2 id="muziektitel">Twee singles,<br>één <em>koningin</em></h2>
-        <p>Zet de boxen maar open. Allebei de nummers staan klaar in je Spotify-app.</p>
-      </div>
-
-      <div class="release-grid">
-        <article class="release" aria-labelledby="single-1">
-          <figure class="release-art">
-            <img src="assets/liever-een-poes-hoes.webp" alt="Singlehoes van Liever een poes dan een kater met Princess Alberta en haar rode kat in een kroeg" width="1000" height="1000" loading="lazy">
-          </figure>
-          <div class="release-copy">
-            <p class="eyebrow">Single 01</p>
-            <h3 id="single-1">Liever een poes<br>dan een <em>kater</em></h3>
-            <p>Een kroeglied voor iedereen die graag luid meezingt en liever wakker wordt naast een kat.</p>
-            <div class="release-actions">
-              <a class="button button-pink" href="https://open.spotify.com/album/2n3op654qBStRhDyao2nnY" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="#240f20" stroke-width="2" stroke-linecap="round"><path d="M6 9c5-2 9-1 12 1"/><path d="M7 13c4-1 7-1 10 1"/><path d="M8 17c3 0 5 0 7 1"/></g></svg>
-                Luister op Spotify
-              </a>
-            </div>
-
-            <iframe class="spotify-embed" src="https://open.spotify.com/embed/album/2n3op654qBStRhDyao2nnY?utm_source=generator" width="100%" height="352" style="border:0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify-speler: Liever een poes dan een kater"></iframe>
-            <p class="direct-label">Of speel hier direct</p>
-            <audio controls preload="metadata" aria-label="Luister naar Liever een poes dan een kater">
-              <source src="assets/liever-een-poes-dan-een-kater.mp3" type="audio/mpeg">
-              <a href="assets/liever-een-poes-dan-een-kater.mp3">Luister naar de single</a>
-            </audio>
+    <section class="act act-poes" id="poes" aria-labelledby="poes-titel">
+      <div class="scherm">
+        <div class="affiche">
+          <h2 id="poes-titel" data-golf><span>Liever een poes</span> <span>dan een kater</span></h2>
+          <p>De hele kroeg aan het bier, jij op nul-nul. En wie loopt er aan het eind lachend met iemand naar huis?</p>
+          <div class="knoppen">
+            <button class="knop groot" type="button" data-speel="poes"><svg aria-hidden="true"><use href="#i-speel"/></svg>Zing mee vanaf het refrein</button>
+            <button class="knop schuim" type="button" data-speel="poes" data-vanaf="0">Speel vanaf het begin</button>
+            <a class="knop schuim" href="https://open.spotify.com/album/2n3op654qBStRhDyao2nnY" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+            <button class="knop schuim" type="button" data-tekst="poes">Songtekst</button>
           </div>
-        </article>
-
-        <article class="release" aria-labelledby="single-2">
-          <figure class="release-art">
-            <img src="assets/slop-grenade-hoes.webp" alt="Singlehoes van Slop Grenade (Remix) met Princess Alberta in een roze pak tussen rondvliegende paperassen" width="1000" height="1000" loading="lazy">
-          </figure>
-          <div class="release-copy">
-            <p class="eyebrow">Single 02</p>
-            <h3 id="single-2">Slop <em>Grenade</em><br><span class="release-sub">(Remix)</span></h3>
-            <p>De remix over de mail die je nooit had moeten doorsturen. Slop, slop, slop grenade — en wie mag het oplossen?</p>
-            <div class="release-actions">
-              <a class="button button-pink" href="https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="#240f20" stroke-width="2" stroke-linecap="round"><path d="M6 9c5-2 9-1 12 1"/><path d="M7 13c4-1 7-1 10 1"/><path d="M8 17c3 0 5 0 7 1"/></g></svg>
-                Luister op Spotify
-              </a>
-            </div>
-
-            <iframe class="spotify-embed" src="https://open.spotify.com/embed/album/7LBckxcVu4q8JlogLNyfd3?utm_source=generator" width="100%" height="352" style="border:0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify-speler: Slop Grenade"></iframe>
-            <p class="direct-label">Of speel hier direct</p>
-            <audio controls preload="metadata" aria-label="Luister naar Slop Grenade Remix">
-              <source src="assets/slop-grenade-remix.m4a" type="audio/mp4">
-              <a href="assets/slop-grenade-remix.m4a">Luister naar de remix</a>
-            </audio>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="video-section" id="video" aria-labelledby="videotitel">
-      <div class="wrap video-layout">
-        <div>
-          <p class="eyebrow">De video</p>
-          <h2 id="videotitel">De hele<br>kroeg <em>host</em></h2>
-          <p>Bekijk de feestteaser van <cite>Liever een poes dan een kater</cite>.</p>
         </div>
-        <video controls playsinline preload="none" poster="assets/kroeg-poster.webp" aria-label="Feestteaser van Liever een poes dan een kater">
-          <source src="assets/teaser-kroeg.mp4" type="video/mp4">
-          <a href="assets/teaser-kroeg.mp4">Bekijk de feestteaser</a>
-        </video>
       </div>
     </section>
 
-    <section class="contact wrap" id="contact" aria-labelledby="contacttitel">
-      <div class="contact-copy">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contacttitel">Boeking, feestgroet<br>of een <em>vraag</em>?</h2>
-        <p>Laat een bericht achter voor een optreden, een feestgroet op maat of gewoon om te zeggen dat je meezingt. Alberta leest alles zelf.</p>
-        <p class="contact-note">Je hoort meestal binnen twee werkdagen iets terug.</p>
+    <section class="act act-slop" id="slop" aria-labelledby="slop-titel">
+      <div class="scherm">
+        <div class="affiche voor-de-knal">
+          <h2 id="slop-titel" data-golf><span>Slop</span> <span>Grenade</span></h2>
+          <p>Je collega laat een chatbot een rapport schrijven en stuurt het ongelezen door. Hij is klaar, jij zit ermee.</p>
+          <div class="knoppen">
+            <button class="knop groot" type="button" data-trek>Trek de pin eruit</button>
+            <a class="knop schuim" href="https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+            <button class="knop schuim" type="button" data-tekst="slop">Songtekst</button>
+          </div>
+        </div>
+        <div class="na-de-knal knoppen">
+          <button class="knop" type="button" data-opnieuw>Ruim de rommel op</button>
+          <a class="knop schuim" href="https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+        </div>
+        <button id="pin" type="button" aria-label="Sleep de pin uit de granaat" hidden><span>Trek!</span></button>
       </div>
-      <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/bedankt.html">
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hidden-field" aria-hidden="true">
-          <label>Laat dit veld leeg <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-        </p>
-        <p class="field">
-          <label for="naam">Naam</label>
-          <input id="naam" name="naam" type="text" autocomplete="name" required>
-        </p>
-        <p class="field">
-          <label for="email">E-mailadres</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-        </p>
-        <p class="field">
-          <label for="onderwerp">Waar gaat het over?</label>
-          <select id="onderwerp" name="onderwerp" required>
-            <option value="">Kies een onderwerp</option>
-            <option>Boeking of optreden</option>
-            <option>Feestgroet op maat</option>
-            <option>Vraag over de muziek</option>
-            <option>Iets anders</option>
-          </select>
-        </p>
-        <p class="field">
-          <label for="bericht">Bericht</label>
-          <textarea id="bericht" name="bericht" rows="5" required></textarea>
-        </p>
-        <p class="field field-check">
-          <input id="toestemming" name="toestemming" type="checkbox" value="ja" required>
-          <label for="toestemming">Ik mag per e-mail antwoord krijgen op dit bericht.</label>
-        </p>
-        <button class="button button-pink" type="submit">Verstuur bericht</button>
-        <p class="form-note">Liever direct mailen? <a href="mailto:info@princessalberta.nl">info@princessalberta.nl</a></p>
-      </form>
+    </section>
+
+    <section class="act act-kijk" id="kijk" aria-labelledby="kijk-titel">
+      <div class="scherm">
+        <h2 id="kijk-titel" data-golf>Draai een rondje</h2>
+        <div class="trommelbak">
+          <ul class="trommel">
+            <li class="kaart">
+              <video controls playsinline preload="none" poster="assets/kroeg-poster.webp" aria-label="Teaser van Liever een poes dan een kater">
+                <source src="assets/teaser-kroeg.mp4" type="video/mp4">
+              </video>
+              <h3>De kroeg host</h3>
+            </li>
+            <!-- Nieuwe videoclip: vervang deze kaart door een <video> zoals hierboven zodra het bestand er is. -->
+            <li class="kaart">
+              <img src="assets/boardroom.webp" alt="Princess Alberta zingt in veren en tiara in een vergaderzaal" width="480" height="854" loading="lazy">
+              <span class="stempel">Komt eraan</span>
+              <h3>De clip van Slop Grenade</h3>
+            </li>
+            <li class="kaart">
+              <img src="assets/slop-feestgroet.jpg" alt="Feestgroet van Princess Alberta en De Directeur: fijne feestdagen en een gelukkig nieuw jaar 2027" width="480" height="854" loading="lazy">
+              <h3>Feestgroet 2027</h3>
+              <a class="knop klein" href="assets/slop-feestgroet.jpg" download="feestgroet-princess-alberta.jpg" data-deel>Download</a>
+            </li>
+            <li class="kaart">
+              <img src="assets/liever-een-poes-hoes.webp" alt="Singlehoes van Liever een poes dan een kater" width="1300" height="1300" loading="lazy">
+              <h3>Liever een poes dan een kater</h3>
+              <a class="knop klein" href="https://open.spotify.com/album/2n3op654qBStRhDyao2nnY" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+            </li>
+            <li class="kaart">
+              <img src="assets/alberta-kus.webp" alt="Princess Alberta kust haar rode kat op de wang" width="600" height="600" loading="lazy">
+              <h3>Het kanaal van Alberta</h3>
+              <a class="knop klein" href="https://www.youtube.com/@princessalbertamuziek" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
+            </li>
+            <li class="kaart">
+              <img src="assets/slop-grenade-hoes.webp" alt="Singlehoes van Slop Grenade (Remix)" width="1000" height="1000" loading="lazy">
+              <h3>Slop Grenade (Remix)</h3>
+              <a class="knop klein" href="https://open.spotify.com/album/7LBckxcVu4q8JlogLNyfd3" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-spotify"/></svg>Spotify</a>
+            </li>
+          </ul>
+        </div>
+        <div class="draaiknoppen">
+          <button class="knop schuim" type="button" data-rol="-1" aria-label="Vorige kaart">&#8249;</button>
+          <button class="knop schuim" type="button" data-rol="1" aria-label="Volgende kaart">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="act act-contact" id="contact" aria-labelledby="contact-titel">
+      <div class="contact">
+        <img class="ster" data-dein src="assets/feest/alberta-zingt.webp" alt="Princess Alberta zingt in een oude microfoon" width="892" height="1200" loading="lazy">
+        <div class="contact-rechts">
+          <h2 id="contact-titel" data-golf><span>Haal haar</span> <span>in huis</span></h2>
+          <form class="formulier" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/bedankt.html">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="valkuil" aria-hidden="true"><label>Laat dit veld leeg <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <fieldset class="veld">
+              <legend>Waar gaat het over?</legend>
+              <div class="keuzes">
+                <label><input type="radio" name="onderwerp" value="Boeking of optreden" required>Optreden</label>
+                <label><input type="radio" name="onderwerp" value="Feestgroet op maat">Feestgroet op maat</label>
+                <label><input type="radio" name="onderwerp" value="Vraag over de muziek">De muziek</label>
+                <label><input type="radio" name="onderwerp" value="Iets anders">Iets anders</label>
+              </div>
+            </fieldset>
+            <p class="veld"><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" required></p>
+            <p class="veld"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+            <p class="veld"><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" rows="4" required></textarea></p>
+            <button class="knop groot" type="submit">Verstuur bericht</button>
+            <p class="kleintjes">Je krijgt meestal binnen twee werkdagen antwoord. Liever mailen? <a href="mailto:info@princessalberta.nl">info@princessalberta.nl</a></p>
+          </form>
+        </div>
+      </div>
+      <footer class="voet">
+        <a href="https://open.spotify.com/artist/39BL9Dyf5t7r3WMNzhSToB" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/@princessalbertamuziek" target="_blank" rel="noopener">YouTube</a>
+        <a href="stijlbibliotheek.html">Stijlbibliotheek</a>
+        <a href="?rustig">Zet de animaties uit</a>
+      </footer>
     </section>
   </main>
-  <footer class="site-footer">
-    <a class="wordmark" href="#inhoud">Princess Alberta</a>
-    <ul class="socials" aria-label="Volg Princess Alberta">
-      <li><a href="https://open.spotify.com/artist/39BL9Dyf5t7r3WMNzhSToB" target="_blank" rel="noopener">Spotify</a></li>
-      <li><a href="mailto:info@princessalberta.nl">info@princessalberta.nl</a></li>
-    </ul>
-    <nav aria-label="Voetnavigatie">
-      <a href="#muziek">Muziek</a>
-      <a href="stijlbibliotheek.html">Stijlbibliotheek</a>
-    </nav>
-  </footer>
+
+  <div id="zing" aria-hidden="true"></div>
+
+  <aside class="jukebox" aria-label="Speler">
+    <button class="kat" type="button" data-dein aria-label="Aai de kat">
+      <span class="kat-kop"><img src="assets/feest/kattenkop.webp" alt="" width="260" height="272"></span>
+      <span class="kat-stemming" data-stemming>Kat verdraagt het</span>
+    </button>
+    <button class="speelknop" type="button" data-speelknop aria-label="Speel Liever een poes dan een kater">
+      <svg class="i-speel" aria-hidden="true"><use href="#i-speel"/></svg><svg class="i-pauze" aria-hidden="true"><use href="#i-pauze"/></svg>
+    </button>
+    <div class="jukebox-midden">
+      <p><strong data-titel>Liever een poes dan een kater</strong> <span data-regel>Princess Alberta</span></p>
+      <div class="spoel"><input type="range" min="0" max="1000" value="0" aria-label="Positie in het nummer"><span data-tijd>0:00</span></div>
+    </div>
+    <div class="jukebox-keuze" role="group" aria-label="Kies een nummer">
+      <button type="button" data-kies="poes" aria-pressed="true">Poes</button>
+      <button type="button" data-kies="slop" aria-pressed="false">Slop</button>
+    </div>
+    <a class="jukebox-spotify" data-spotify href="https://open.spotify.com/album/2n3op654qBStRhDyao2nnY" target="_blank" rel="noopener" aria-label="Open dit nummer in Spotify"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a>
+  </aside>
+
+  <div id="katstop" role="status" hidden>
+    <canvas width="544" height="960" aria-hidden="true"></canvas>
+    <p>Klaar?</p>
+  </div>
+
+  <dialog class="blad" id="blad-poes" aria-labelledby="blad-poes-titel">
+    <button class="knop klein" type="button" data-dicht>Sluit</button>
+    <h2 id="blad-poes-titel">Liever een poes dan een kater</h2>
+    <p>Tik op een regel om daar in te vallen.</p>
+    <ol class="tekst" id="tekst-poes">
+            <li class="strofe" data-s="19.15" data-e="21.06" data-w="19.15 19.39 19.79 20.35 20.75">De deuren open, muziek aan,</li>
+            <li data-s="22.90" data-e="25.05" data-w="22.90 23.54 23.86 24.10 24.34 24.73">Vanavond laat ik mij eens gaan.</li>
+            <li data-s="26.17" data-e="28.72" data-w="26.17 26.41 27.13 27.37 27.61 27.85 28.00 28.32">Ik dans, ik lach, ik doe m’n ding,</li>
+            <li data-s="29.92" data-e="32.31" data-w="29.92 30.16 31.04 31.28 31.52 31.75 32.07">Met nul-nul heb ik net zo’n zin.</li>
+            <li class="strofe" data-s="57.45" data-e="60.32" data-w="57.45 57.69 57.85 58.09 58.80 59.44 59.76 60.00">Daar zie ik haar, alleen aan de bar,</li>
+            <li data-s="61.12" data-e="63.75" data-w="61.12 61.36 61.68 61.91 62.31 62.79 63.19 63.51">Ze kijkt me aan, ik kijk naar haar.</li>
+            <li data-s="64.87" data-e="67.42" data-w="64.87 65.11 65.35 65.58 66.46 66.94 67.18">Ik hoef geen borrel voor wat moed,</li>
+            <li data-s="68.54" data-e="71.01" data-w="68.54 68.78 69.02 69.73 70.21 70.45 70.85">Ik loop erheen, dat voelt meteen goed.</li>
+            <li data-s="73.15" data-e="74.68" data-w="73.15 73.28 73.63 73.76 73.97 74.18 74.47 74.60">Ze schuift wat op, ik neem mijn kans,</li>
+            <li data-s="76.12" data-e="78.83" data-w="76.12 76.28 76.68 77.47 78.03 78.43">We lachen samen, daarna een dans.</li>
+            <li data-s="79.79" data-e="82.58" data-w="79.79 80.03 80.50 81.38 81.86 82.34">We praten verder, zij aan zij,</li>
+            <li data-s="83.46" data-e="86.17" data-w="83.46 83.70 83.94 84.18 84.18 84.65 85.05 85.37 85.85">En voor ik ’t weet staat ze naast mij.</li>
+            <li data-s="87.61" data-e="91.20" data-w="87.61 87.93 88.32 88.64 89.28 89.76 90.08 90.40">Ze kijkt me aan van top tot teen,</li>
+            <li data-s="91.20" data-e="94.39" data-w="91.20 91.60 92.07 92.55 93.43 93.83 94.15">En schuift nog dichter om me heen.</li>
+            <li class="strofe" data-s="97.42" data-e="99.65" data-w="97.42 97.82 98.14 98.46 98.78 99.02">Liever een poes dan een kater,</li>
+            <li data-s="101.09" data-e="103.17" data-w="101.09 101.57 101.81 102.13 102.45 102.69">Liever een poes dan een kater.</li>
+            <li data-s="105.08" data-e="106.68" data-w="105.08 105.21 105.56 105.88 105.96 106.36">Een leuke vrouw, een mooie nacht,</li>
+            <li data-s="106.68" data-e="108.51" data-w="106.68 106.92 107.15 107.31 107.63 107.87 108.03 108.27">Een blik die meer zegt dan je dacht.</li>
+            <li data-s="108.51" data-e="110.58" data-w="108.51 108.91 109.15 109.55 109.87 110.11">Misschien een kusje, vroeg of later</li>
+            <li data-s="112.26" data-e="114.50" data-w="112.26 112.66 112.90 113.30 113.62 113.86">Liever een poes dan een kater.</li>
+            <li class="strofe" data-s="135.88" data-e="137.63" data-w="135.88 136.04 136.28 136.52 136.75 136.91 137.15 137.39">De wijn gaat rond, het bier gaat snel,</li>
+            <li data-s="137.63" data-e="139.47" data-w="137.63 137.87 138.19 138.59 138.75 138.99 139.23">De hele kroeg die kent het spel.</li>
+            <li data-s="139.47" data-e="141.22" data-w="139.47 139.71 139.95 140.11 140.59 140.75 140.98">Ik hef m’n nul-nul met een lach,</li>
+            <li data-s="141.30" data-e="143.14" data-w="141.30 141.54 141.78 141.94 142.26 142.42 142.58 142.74 142.90">En dans met haar tot diep in de nacht.</li>
+            <li data-s="143.14" data-e="144.97" data-w="143.14 143.38 143.62 143.78 144.10 144.25 144.50 144.73">Ze vraagt me: “Drink jij echt geen wijn?”</li>
+            <li data-s="144.97" data-e="146.81" data-w="144.97 145.21 145.37 145.53 145.77 146.01 146.25 146.57">Ik zeg: “Ik vind het zo juist fijn.”</li>
+            <li data-s="146.81" data-e="148.48" data-w="146.81 147.05 147.29 147.53 147.69 147.93 148.16">Ze lacht naar mij, ik lach terug,</li>
+            <li data-s="148.64" data-e="150.40" data-w="148.64 148.88 149.04 149.28 149.60 149.84 150.00">En voor een antwoord is dat genoeg.</li>
+            <li data-s="150.48" data-e="153.59" data-w="150.48 150.72 151.04 151.44 152.15 152.87 153.27">Ze legt haar hand even op mij,</li>
+            <li data-s="153.99" data-e="157.10" data-w="153.99 154.39 154.71 155.19 156.22">Ik voel haar warmte dichterbij.</li>
+            <li class="strofe" data-s="160.13" data-e="162.05" data-w="160.13 160.61 160.85 161.17 161.49 161.73">Liever een poes dan een kater,</li>
+            <li data-s="163.22" data-e="166.12" data-w="163.22 163.51 163.64 163.93 164.28 165.64">Liever een poes dan een kater.</li>
+            <li data-s="167.55" data-e="169.39" data-w="167.55 167.79 168.11 168.51 168.67 169.07">Een leuke vrouw, een mooie nacht,</li>
+            <li data-s="169.39" data-e="171.22" data-w="169.39 169.63 169.87 170.03 170.35 170.59 170.75 170.90">Een blik die meer zegt dan je dacht.</li>
+            <li data-s="171.22" data-e="173.22" data-w="171.22 171.62 171.78 172.26 172.58 172.74">Misschien een kusje, vroeg of later</li>
+            <li data-s="174.89" data-e="177.13" data-w="174.89 175.37 175.61 175.93 176.25 176.49">Liever een poes dan een kater.</li>
+            <li class="strofe" data-s="180.00" data-e="182.23" data-w="180.00 180.16 180.80 181.12 181.52 181.68 182.00">Een vriend staat zingend op een stoel,</li>
+            <li data-s="183.19" data-e="185.90" data-w="183.19 183.43 183.83 184.31 185.11 185.43">De halve kroeg verliest z’n gevoel.</li>
+            <li data-s="186.78" data-e="189.41" data-w="186.78 187.02 187.50 188.46 188.70 189.10">Wij lachen samen om het feest,</li>
+            <li data-s="190.53" data-e="193.16" data-w="190.53 190.69 190.93 191.17 191.89 192.13 192.77">Maar ik ben helder als altijd geweest.</li>
+            <li data-s="194.72" data-e="196.12" data-w="194.72 194.85 195.06 195.19 195.32 195.45 195.80">Ze pakt mijn hand, we draaien rond,</li>
+            <li data-s="196.12" data-e="197.87" data-w="196.12 196.28 196.75 197.23 197.39 197.55">Een brede glimlach om haar mond.</li>
+            <li data-s="197.87" data-e="199.63" data-w="197.87 198.11 198.35 198.59 198.99 199.23 199.39">Ze trekt me dichter naar haar zij,</li>
+            <li data-s="199.71" data-e="201.54" data-w="199.71 199.95 200.43 200.66 200.98 201.14 201.30">En fluistert zacht: “Blijf nog bij mij.”</li>
+            <li data-s="201.54" data-e="204.25" data-w="201.54 201.78 202.10 202.18 203.38 203.62 203.78 204.02">Ze kijkt me aan, ik voel het al,</li>
+            <li data-s="205.21" data-e="208.00" data-w="205.21 205.45 205.69 205.93 206.41 206.89 207.29 207.77">Er hangt iets moois hier in de zaal.</li>
+            <li class="strofe" data-s="213.43" data-e="215.75" data-w="213.43 213.91 214.15 214.55 214.79 215.11">Liever een poes dan een kater,</li>
+            <li data-s="217.18" data-e="219.50" data-w="217.18 217.58 217.82 218.22 218.46 218.78">Liever een poes dan een kater.</li>
+            <li data-s="220.77" data-e="222.61" data-w="220.77 221.01 221.33 221.73 221.89 222.29">Een leuke vrouw, een mooie nacht,</li>
+            <li data-s="222.61" data-e="224.44" data-w="222.61 222.85 223.09 223.25 223.48 223.80 223.96 224.12">Een blik die meer zegt dan je dacht.</li>
+            <li data-s="224.44" data-e="226.52" data-w="224.44 224.84 225.00 225.56 225.88 226.04">Misschien een kusje, vroeg of later</li>
+            <li data-s="228.19" data-e="230.43" data-w="228.19 228.67 228.91 229.23 229.55 229.79">Liever een poes dan een kater.</li>
+            <li data-s="232.74" data-e="235.37" data-w="232.74 232.98 233.46 234.41 234.89">De laatste ronde komt eraan,</li>
+            <li data-s="236.01" data-e="239.12" data-w="236.01 236.25 236.57 236.89 237.21 237.69 238.16">Maar wij zijn nog lang niet weggegaan.</li>
+            <li data-s="239.76" data-e="243.03" data-w="239.76 240.00 240.48 240.80 242.31 242.79">Mijn hoofd is helder, alles klopt,</li>
+            <li data-s="243.51" data-e="246.78" data-w="243.51 243.99 244.23 244.63 245.59 246.14">Terwijl de hele kroeg maar doorgaat.</li>
+            <li data-s="247.66" data-e="250.37" data-w="247.66 247.90 248.14 248.46 248.86 249.34 249.81 250.05">Ze pakt mijn hand en kijkt naar mij,</li>
+            <li data-s="250.93" data-e="253.80" data-w="250.93 251.17 251.49 251.89 252.61 253.00 253.48 253.64">En zegt heel zacht: “Ga mee met mij.”</li>
+            <li data-s="253.80" data-e="257.87" data-w="253.80 253.88 254.12 255.64 256.75 257.15 257.47">Ik hoef geen seconde na te gaan,</li>
+            <li data-s="258.35" data-e="261.62" data-w="258.35 258.59 259.31 260.19 260.50">Dus samen lopen we ervandaan.</li>
+            <li class="strofe" data-s="267.05" data-e="269.36" data-w="267.05 267.53 267.77 268.08 268.40 268.72">Liever een poes dan een kater,</li>
+            <li data-s="270.72" data-e="273.11" data-w="270.72 271.20 271.44 271.75 272.07 272.39">Liever een poes dan een kater.</li>
+            <li data-s="274.39" data-e="276.22" data-w="274.39 274.63 274.95 275.35 275.50 275.90">Een leuke vrouw, een mooie nacht,</li>
+            <li data-s="276.22" data-e="278.06" data-w="276.22 276.46 276.62 276.86 277.10 277.42 277.58 277.74">Een blik die meer zegt dan je dacht.</li>
+            <li data-s="278.06" data-e="279.97" data-w="278.06 278.30 278.54 278.78 279.02 279.18 279.42 279.65">En komt die kus dan toch wat later</li>
+            <li data-s="279.97" data-e="281.25" data-w="279.97 280.21 280.29 280.53 280.69 280.85">Liever een poes dan een kater.</li>
+            <li class="strofe" data-s="286.44" data-e="288.91" data-w="286.44 286.60 287.07 287.79 288.03 288.43">De deuren dicht, de nacht voorbij,</li>
+            <li data-s="289.63" data-e="292.74" data-w="289.63 289.95 290.35 290.82 291.54 291.94 292.42">Maar zij loopt lachend mee met mij.</li>
+            <li data-s="293.30" data-e="296.33" data-w="293.30 293.54 294.02 295.21 295.69 296.09">Ik weet precies waarvoor ik ga:</li>
+            <li class="strofe" data-s="300.24" data-e="302.95" data-w="300.24 300.72 300.96 301.36 301.68 301.92">Liever een poes dan een kater.</li>
+    </ol>
+  </dialog>
+  <dialog class="blad" id="blad-slop" aria-labelledby="blad-slop-titel">
+    <button class="knop klein" type="button" data-dicht>Sluit</button>
+    <h2 id="blad-slop-titel">Slop Grenade (Remix)</h2>
+    <p>Tik op een regel om daar in te vallen.</p>
+    <ol class="tekst" id="tekst-slop">
+            <li class="strofe" data-s="60.40" data-e="63.02">En bedankt, daar zit ik mee.</li>
+            <li data-s="63.40" data-e="65.90">Slop, slop, slop grenade.</li>
+            <li data-s="66.00" data-e="68.60">Jij bent klaar, ik zit ermee.</li>
+            <li data-s="68.86" data-e="71.16">Jij bespaart een hoop gedoe,</li>
+            <li data-s="71.38" data-e="74.12">maar schuift het allemaal naar mij toe.</li>
+            <li data-s="74.34" data-e="76.94">Wat een onzin sturen we elkaar.</li>
+            <li data-s="76.94" data-e="79.90">Hoe moet dat verder volgend jaar?</li>
+            <li data-s="80.12" data-e="82.22">Heb je het zelf gelezen? Nee!</li>
+            <li data-s="83.04" data-e="87.12">Slop, slop, slop grenade.</li>
+            <li class="strofe" data-s="91.62" data-e="94.30">Dan krijg ik een mailtje van een klant</li>
+            <li data-s="94.30" data-e="96.80">met een juridisch privacyverzoek.</li>
+            <li data-s="97.00" data-e="99.90">Hij heeft een avondje met Chattie gepraat</li>
+            <li data-s="99.90" data-e="102.64">en waant zich inmiddels advocaat.</li>
+            <li data-s="102.90" data-e="105.72">Mijn jurist zoekt alles voor me uit.</li>
+            <li data-s="105.72" data-e="108.24">De helft van die wetten blijkt verzonnen.</li>
+            <li data-s="111.76" data-e="114.32">Maar die klant wacht nog steeds, meneer.</li>
+            <li data-s="114.48" data-e="116.94">Heeft iemand die klant gebeld? Nee!</li>
+            <li data-s="116.94" data-e="119.76">Maar iedereen denkt lekker mee.</li>
+            <li class="strofe" data-s="120.28" data-e="122.74">Slop, slop, slop grenade.</li>
+            <li data-s="122.84" data-e="125.38">Jij bent klaar, ik zit ermee.</li>
+            <li data-s="125.70" data-e="127.98">Jij bespaart een hoop gedoe,</li>
+            <li data-s="128.24" data-e="130.96">maar schuift het allemaal naar mij toe.</li>
+            <li data-s="131.14" data-e="133.72">Wat een onzin sturen we elkaar.</li>
+            <li data-s="133.72" data-e="136.68">Hoe moet dat verder volgend jaar?</li>
+            <li data-s="136.94" data-e="139.00">Heb je het zelf gelezen? Nee!</li>
+            <li data-s="139.96" data-e="143.78">Slop, slop, slop grenade.</li>
+            <li class="strofe" data-s="143.86" data-e="146.28">De telefoon gaat. Alweer een klant.</li>
+            <li data-s="146.56" data-e="148.86">Sorry meneer, ik heb echt geen tijd.</li>
+            <li data-s="149.14" data-e="151.30">Ik moet nog een reactie schrijven</li>
+            <li data-s="151.48" data-e="154.74">op een reactie op ons nieuwe beleid.</li>
+            <li data-s="154.94" data-e="156.78">Iedereen bespaart een uur,</li>
+            <li data-s="157.14" data-e="159.14">maar al dat leeswerk is peperduur.</li>
+            <li data-s="159.94" data-e="163.22">De omzet daalt, de kosten stijgen,</li>
+            <li data-s="163.50" data-e="166.60">en we blijven maar rapporten krijgen.</li>
+            <li class="strofe" data-s="167.98" data-e="170.38">Wie heeft er tijd bespaard? Iedereen!</li>
+            <li data-s="170.84" data-e="173.10">Wie heeft er nog tijd? Niemand!</li>
+            <li data-s="173.56" data-e="176.00">Wie betaalt al die uren? Ikke!</li>
+            <li data-s="176.28" data-e="180.16">En wie helpt er in hemelsnaam die klant? Niemand!</li>
+            <li class="strofe" data-s="190.82" data-e="193.40">Ik wil gewoon weer met je praten.</li>
+            <li data-s="193.78" data-e="196.36">Ik wil weten wat jij ervan vindt.</li>
+            <li data-s="196.64" data-e="199.14">Een goed idee, een echt gesprek,</li>
+            <li data-s="199.52" data-e="201.82">dat is toch waar het mee begint.</li>
+            <li data-s="202.64" data-e="205.14">Laat Chattie je gerust wat helpen,</li>
+            <li data-s="205.36" data-e="207.82">daar is helemaal niks mis mee.</li>
+            <li data-s="208.96" data-e="210.82">Maar weet wat je een ander stuurt</li>
+            <li data-s="211.12" data-e="214.74">en denk potverdorie zelf ook mee.</li>
+            <li class="strofe" data-s="216.50" data-e="219.38">Slop, slop, slop grenade.</li>
+            <li data-s="219.50" data-e="222.08">Jij bent klaar, ik zit ermee.</li>
+            <li data-s="222.36" data-e="224.64">Jij bespaart een hoop gedoe,</li>
+            <li data-s="224.84" data-e="227.60">maar schuift het allemaal naar mij toe.</li>
+            <li data-s="227.84" data-e="230.38">Wat een onzin sturen we elkaar.</li>
+            <li data-s="230.38" data-e="233.44">Hoe moet dat verder volgend jaar?</li>
+            <li class="strofe" data-s="233.98" data-e="239.06">Zeg, kun je eigenlijk wel met AI omgaan? Ja!</li>
+            <li data-s="239.54" data-e="241.92">Heb je daar ooit iets over geleerd? Nee!</li>
+            <li data-s="242.58" data-e="245.30">Nou, misschien moet je eens op cursus, joh:</li>
+            <li data-s="245.30" data-e="249.00">Vibe Coding Academy,</li>
+            <li data-s="249.00" data-e="251.96">Vibe Coding Academy.</li>
+            <li class="strofe" data-s="256.50" data-e="259.80">Slop, slop, slop grenade.</li>
+            <li data-s="259.92" data-e="262.70">Daar stoppen wij vandaag nog mee.</li>
+            <li data-s="262.70" data-e="264.66">Vibe Coding Academy, Vibe Coding Academy.</li>
+    </ol>
+  </dialog>
+
+  <template id="kus"><svg class="kus" viewBox="0 0 120 80" aria-hidden="true"><path d="M4 36C18 22 34 8 46 8c7 0 10 4 14 7 4-3 7-7 14-7 12 0 28 14 42 28-14 4-30 5-56 5S18 40 4 36z"/><path d="M9 42c16 4 32 5 51 5s35-1 51-5c-10 18-30 31-51 31S19 60 9 42z"/></svg></template>
+
+  <audio data-lied="poes" preload="none" src="assets/liever-een-poes-dan-een-kater.mp3"></audio>
+  <audio data-lied="slop" preload="none" src="assets/slop-grenade-remix.m4a"></audio>
 </body>
 </html>

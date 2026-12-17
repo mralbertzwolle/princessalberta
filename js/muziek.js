@@ -1,7 +1,7 @@
 // Muziek en maat. Alles op de site danst op `maat`: met muziek op de echte tellen van de opname,
 // zonder muziek op een stille klok van 130 bpm.
 
-export const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('rustig');
 
 export const maat = {
   tel: 0, // welke tel
